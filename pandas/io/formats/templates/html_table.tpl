@@ -21,13 +21,13 @@
 {% if exclude_styles %}
 {% for c in r %}
 {% if c.is_visible != False %}
-      <{{c.type}} {{c.attributes}}>{{c.display_value}}</{{c.type}}>
+      {% if c.type == 'th' %}<th {{c.attributes}}>{{c.display_value}}</th>{% else %}<td {{c.attributes}}>{{c.display_value}}</td>{% endif %}
 {% endif %}
 {% endfor %}
 {% else %}
 {% for c in r %}
 {% if c.is_visible != False %}
-      <{{c.type}} {%- if c.id is defined %} id="T_{{uuid}}_{{c.id}}" {%- endif %} class="{{c.class}}" {{c.attributes}}>{{c.display_value}}</{{c.type}}>
+      {% if c.type == 'th' %}<th{%- if c.id is defined %} id="T_{{uuid}}_{{c.id}}" {%- endif %} class="{{c.class}}" {{c.attributes}}>{{c.display_value}}</th>{% else %}<td{%- if c.id is defined %} id="T_{{uuid}}_{{c.id}}" {%- endif %} class="{{c.class}}" {{c.attributes}}>{{c.display_value}}</td>{% endif %}
 {% endif %}
 {% endfor %}
 {% endif %}
@@ -45,11 +45,11 @@
     <tr>
 {% if exclude_styles %}
 {% for c in r %}{% if c.is_visible != False %}
-      <{{c.type}} {{c.attributes}}>{{c.display_value}}</{{c.type}}>
+      {% if c.type == 'th' %}<th {{c.attributes}}>{{c.display_value}}</th>{% else %}<td {{c.attributes}}>{{c.display_value}}</td>{% endif %}
 {% endif %}{% endfor %}
 {% else %}
 {% for c in r %}{% if c.is_visible != False %}
-      <{{c.type}} {%- if c.id is defined %} id="T_{{uuid}}_{{c.id}}" {%- endif %} class="{{c.class}}" {{c.attributes}}>{{c.display_value}}</{{c.type}}>
+      {% if c.type == 'th' %}<th{%- if c.id is defined %} id="T_{{uuid}}_{{c.id}}" {%- endif %} class="{{c.class}}" {{c.attributes}}>{{c.display_value}}</th>{% else %}<td{%- if c.id is defined %} id="T_{{uuid}}_{{c.id}}" {%- endif %} class="{{c.class}}" {{c.attributes}}>{{c.display_value}}</td>{% endif %}
 {% endif %}{% endfor %}
 {% endif %}
     </tr>
