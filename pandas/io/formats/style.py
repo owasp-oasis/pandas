@@ -4058,7 +4058,11 @@ class Styler(StylerRenderer):
         # error: Variable "cls" is not valid as a type
         # error: Invalid base class "cls"
         class MyStyler(cls):  # type: ignore[valid-type,misc]
-            env = jinja2.Environment(loader=loader)
+            env = jinja2.Environment(
+                loader=loader,
+                trim_blocks=True,
+                autoescape=lambda name: name is not None and name.startswith("html"),
+            )
             if html_table:
                 template_html_table = env.get_template(html_table)
             if html_style:
