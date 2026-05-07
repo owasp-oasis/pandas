@@ -3,7 +3,7 @@
 {% if exclude_styles %}
 <table>
 {% else %}
-<table id="T_{{uuid}}"{% if table_attributes %} {{table_attributes}}{% endif %}>
+<table id="T_{{uuid | e}}"{% if table_attributes %} {{table_attributes}}{% endif %}>
 {% endif %}
 {% block caption %}
 {% if caption and caption is string %}
@@ -21,13 +21,13 @@
 {% if exclude_styles %}
 {% for c in r %}
 {% if c.is_visible != False %}
-      <{{c.type}} {{c.attributes}}>{{c.display_value}}</{{c.type}}>
+      <{{c.type | e}} {{c.attributes}}>{{c.display_value}}</{{c.type | e}}>
 {% endif %}
 {% endfor %}
 {% else %}
 {% for c in r %}
 {% if c.is_visible != False %}
-      <{{c.type}} {%- if c.id is defined %} id="T_{{uuid}}_{{c.id}}" {%- endif %} class="{{c.class}}" {{c.attributes}}>{{c.display_value}}</{{c.type}}>
+      <{{c.type | e}} {%- if c.id is defined %} id="T_{{uuid | e}}_{{c.id | e}}" {%- endif %} class="{{c.class | e}}" {{c.attributes}}>{{c.display_value}}</{{c.type | e}}>
 {% endif %}
 {% endfor %}
 {% endif %}
@@ -45,11 +45,11 @@
     <tr>
 {% if exclude_styles %}
 {% for c in r %}{% if c.is_visible != False %}
-      <{{c.type}} {{c.attributes}}>{{c.display_value}}</{{c.type}}>
+      <{{c.type | e}} {{c.attributes}}>{{c.display_value}}</{{c.type | e}}>
 {% endif %}{% endfor %}
 {% else %}
 {% for c in r %}{% if c.is_visible != False %}
-      <{{c.type}} {%- if c.id is defined %} id="T_{{uuid}}_{{c.id}}" {%- endif %} class="{{c.class}}" {{c.attributes}}>{{c.display_value}}</{{c.type}}>
+      <{{c.type | e}} {%- if c.id is defined %} id="T_{{uuid | e}}_{{c.id | e}}" {%- endif %} class="{{c.class | e}}" {{c.attributes}}>{{c.display_value}}</{{c.type | e}}>
 {% endif %}{% endfor %}
 {% endif %}
     </tr>
