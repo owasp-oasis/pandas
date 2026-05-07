@@ -48,7 +48,10 @@ if TYPE_CHECKING:
         Level,
     )
 jinja2 = import_optional_dependency("jinja2", extra="DataFrame.style requires jinja2.")
-from markupsafe import escape as escape_html  # markupsafe is jinja2 dependency
+from markupsafe import (  # markupsafe is jinja2 dependency
+    Markup,
+    escape as escape_html,
+)
 
 BaseFormatter: TypeAlias = str | Callable
 ExtFormatter: TypeAlias = BaseFormatter | dict[Any, BaseFormatter | None]
@@ -74,7 +77,11 @@ class StylerRenderer:
     this_dir = pathlib.Path(__file__).parent.resolve()
     template_dir = this_dir / "templates"
     loader = jinja2.FileSystemLoader(template_dir)
-    env = jinja2.Environment(loader=loader, trim_blocks=True)
+    env = jinja2.Environment(
+        loader=loader,
+        trim_blocks=True,
+        autoescape=lambda name: name is not None and name.startswith("html"),
+    )
     template_html = env.get_template("html.tpl")
     template_html_table = env.get_template("html_table.tpl")
     template_html_style = env.get_template("html_style.tpl")
@@ -1981,7 +1988,8 @@ def _render_href(x, format):
         else:
             raise ValueError("``hyperlinks`` format can only be 'html' or 'latex'")
         pat = r"((http|ftp)s?:\/\/|www.)[\w/\-?=%.:@]+\.[\w/\-&?=%.,':;~!@#$*()\[\]]+"
-        return re.sub(pat, lambda m: href.format(m.group(0)), x)
+        result = re.sub(pat, lambda m: href.format(m.group(0)), x)
+        return Markup(result) if format == "html" else result
     return x
 
 
@@ -2307,7 +2315,7 @@ class Tooltips:
                 for row in d["body"]:
                     for item in row:
                         if item["type"] == "td":
-                            item["display_value"] = (
+                            item["display_value"] = Markup(
                                 str(item["display_value"])
                                 + f'<span class="{self.class_name}"></span>'
                             )
